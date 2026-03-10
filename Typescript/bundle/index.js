@@ -69,6 +69,7 @@ function createIphone(hp) {
     kapasitas ram: ${hp.ram}
     kapasitas rom: ${hp.rom}
     fitur icloud: ${hp.icloud}
+    negara produksi: ${hp.country}
     `);
 }
 function createAndroid(hp) {
@@ -78,22 +79,27 @@ function createAndroid(hp) {
     kapasitas ram: ${hp.ram}
     kapasitas rom: ${hp.rom}
     fitur icloud: ${hp.gdrive}
+    negara produksi: ${hp.country}
     `);
 }
+// isian variabel iphone17 dengan object type: iphone
 const iphone17 = {
     brand: "iphone",
     type: "17 pro max",
     ram: 12,
     rom: 512,
     icloud: true,
-};
+    country: 1,
+}; // bisa juga pakai "satisfies iphone" disini, untuk pengganti object type yang jelas sprti diatas!
+// isian variabel samsungS25 dengan object type: android
 const samsungS25 = {
     brand: "Samsung",
     type: "S25 Ultra",
     ram: 12,
     rom: 512,
     gdrive: true,
-};
+    country: "China",
+}; // bisa juga pakai "satisfies android" disini, untuk pengganti object type yang jelas sprti diatas!
 createIphone(iphone17);
 createAndroid(samsungS25);
 //  PEMANGGILAN OBJECT:

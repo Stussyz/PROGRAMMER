@@ -78,13 +78,19 @@ function hewanPeliharaan1(){
     }
     const hasilnya = add4(80,90);
     // console.log(hasilnya);
-
+   
 // MEMBUAT INTERFACE DENGAN FUNCTION DAN TIPE DATA YANG LEBIH LENGKAP: OS Ponsel
+type countryCode = 1 | 2 | 3 | 4 | 5;
+type countryName = "Russia" | "Iran" | "China" | "Taiwan" | "Indonesia";
+
+type countryMade = countryCode | countryName;
+
 interface handphone {
     brand: string;
     type: string;
     ram: number;
     rom: number;
+    country: countryMade; 
 }
 // cara memasukkan nilai pada parameter tapi secara terpisah:
 // interface handphone {
@@ -106,6 +112,7 @@ function createIphone (hp: iphone): void {
     kapasitas ram: ${hp.ram}
     kapasitas rom: ${hp.rom}
     fitur icloud: ${hp.icloud}
+    negara produksi: ${hp.country}
     `);
 }
 
@@ -116,24 +123,28 @@ function createAndroid (hp: android): void {
     kapasitas ram: ${hp.ram}
     kapasitas rom: ${hp.rom}
     fitur icloud: ${hp.gdrive}
+    negara produksi: ${hp.country}
     `);
 }
-
-const iphone17 = {
+// isian variabel iphone17 dengan object type: iphone
+const iphone17: iphone = {
     brand: "iphone",
     type: "17 pro max",
     ram: 12,
     rom: 512,
     icloud: true,
-};
+    country: 1,
+}; // bisa juga pakai "satisfies iphone" disini, untuk pengganti object type yang jelas sprti diatas!
 
-const samsungS25 = {
+// isian variabel samsungS25 dengan object type: android
+const samsungS25: android = {
     brand: "Samsung",
     type: "S25 Ultra",
     ram: 12,
     rom: 512,
     gdrive: true,
-}
+    country: "China",
+}; // bisa juga pakai "satisfies android" disini, untuk pengganti object type yang jelas sprti diatas!
 
 createIphone(iphone17);
 createAndroid(samsungS25);
